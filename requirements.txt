@@ -13,5 +13,5 @@ seaborn==0.12.2
 plotly==5.10.0         
 
 # Additional utilities
-joblib==1.1.0          # For saving 
+joblib==1.2.0          # For saving 
 scipy==1.9.3           # computing 
