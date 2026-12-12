@@ -1,4 +1,3 @@
-import gradio as gr
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
@@ -102,30 +101,34 @@ def credit_calculate(Annual_Income, Monthly_Debt, Current_Credit_Balance, Number
     return f"Estimated Credit Limit: {round(predicted, 2)} $"
 
 
-interface = gr.Interface(
-    fn=credit_calculate,
-    inputs=[
-        gr.components.Textbox(label="Annual Income ($)", placeholder="Enter your annual income"),
-        gr.components.Textbox(label="Monthly Debt ($)", placeholder="Enter your monthly debt"),
-        gr.components.Textbox(label="Current Credit Balance ($)", placeholder="Enter your current credit balance"),
-        gr.components.Slider(minimum=0, maximum=50, label="Number of Open Accounts"),
-        gr.components.Slider(minimum=0, maximum=50, label="Years of Credit History"),
-        gr.components.Slider(minimum=0, maximum=50, label="Years of Professional Experience"),
-        gr.components.Radio(["Own_Home", "Home_Mortgage", "Rent"], label="Home Ownership"),
-        gr.components.Dropdown(list(models.keys()), label="Select Prediction Model", value="Linear Regression")
-    ],
-    outputs="text",
-    title="Maximum Credit Limit and Default Risk Prediction by Kidus",
-    description="Provide your financial details to get an estimated credit limit.",
-    css="""
-        .gradio-container {background-color: #f9f9f9; border-radius: 10px; padding: 20px;}
-        .gradio-title {font-size: 24px; color: #3e5b91; font-weight: bold;}
-        .gradio-description {font-size: 14px; color: #333;}
-        .gr-input {border: 1px solid #ccc; border-radius: 5px;}
-        .gr-button {background-color: #3e5b91; color: white; border: none; border-radius: 5px;}
-        .gr-button:hover {background-color: #2d3a59;}
-    """
-)
+def build_interface():
+    import gradio as gr
+
+    return gr.Interface(
+        fn=credit_calculate,
+        inputs=[
+            gr.components.Textbox(label="Annual Income ($)", placeholder="Enter your annual income"),
+            gr.components.Textbox(label="Monthly Debt ($)", placeholder="Enter your monthly debt"),
+            gr.components.Textbox(label="Current Credit Balance ($)", placeholder="Enter your current credit balance"),
+            gr.components.Slider(minimum=0, maximum=50, label="Number of Open Accounts"),
+            gr.components.Slider(minimum=0, maximum=50, label="Years of Credit History"),
+            gr.components.Slider(minimum=0, maximum=50, label="Years of Professional Experience"),
+            gr.components.Radio(["Own_Home", "Home_Mortgage", "Rent"], label="Home Ownership"),
+            gr.components.Dropdown(list(models.keys()), label="Select Prediction Model", value="Linear Regression")
+        ],
+        outputs="text",
+        title="Maximum Credit Limit and Default Risk Prediction by Kidus",
+        description="Provide your financial details to get an estimated credit limit.",
+        css="""
+            .gradio-container {background-color: #f9f9f9; border-radius: 10px; padding: 20px;}
+            .gradio-title {font-size: 24px; color: #3e5b91; font-weight: bold;}
+            .gradio-description {font-size: 14px; color: #333;}
+            .gr-input {border: 1px solid #ccc; border-radius: 5px;}
+            .gr-button {background-color: #3e5b91; color: white; border: none; border-radius: 5px;}
+            .gr-button:hover {background-color: #2d3a59;}
+        """
+    )
 
 
-interface.launch()
+if __name__ == "__main__":
+    build_interface().launch()
