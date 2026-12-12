@@ -21,3 +21,15 @@ def test_features_are_in_the_order_the_prediction_fills_them():
 def test_every_model_gives_a_non_negative_limit(model_choice):
     limit = app.predict_credit_limit("Rent", 80000, 1500, 12, 8, 20000, 5, model_choice)
     assert limit >= 0
+
+
+def test_home_ownership_choices_match_model_columns():
+    for choice in ("Own Home", "Home Mortgage"):
+        assert choice in app.X.columns
+
+
+def test_home_ownership_changes_prediction():
+    args = (80000, 1500, 12, 8, 20000, 5, "Linear Regression")
+    own = app.predict_credit_limit("Own Home", *args)
+    rent = app.predict_credit_limit("Rent", *args)
+    assert own != rent

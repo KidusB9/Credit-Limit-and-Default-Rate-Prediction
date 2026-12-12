@@ -113,7 +113,7 @@ def build_interface():
             gr.components.Slider(minimum=0, maximum=50, label="Number of Open Accounts"),
             gr.components.Slider(minimum=0, maximum=50, label="Years of Credit History"),
             gr.components.Slider(minimum=0, maximum=50, label="Years of Professional Experience"),
-            gr.components.Radio(["Own_Home", "Home_Mortgage", "Rent"], label="Home Ownership"),
+            gr.components.Radio(["Own Home", "Home Mortgage", "Rent"], label="Home Ownership", value="Rent"),
             gr.components.Dropdown(list(models.keys()), label="Select Prediction Model", value="Linear Regression")
         ],
         outputs="text",
