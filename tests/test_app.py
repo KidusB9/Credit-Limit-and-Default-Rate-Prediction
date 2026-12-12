@@ -33,3 +33,18 @@ def test_home_ownership_changes_prediction():
     own = app.predict_credit_limit("Own Home", *args)
     rent = app.predict_credit_limit("Rent", *args)
     assert own != rent
+
+
+def test_decimal_and_comma_amounts_are_accepted():
+    result = app.credit_calculate("80,000", "1500.50", "20000.75", 8, 12, 5, "Rent", "Linear Regression")
+    assert result.startswith("Estimated Credit Limit:")
+
+
+def test_non_numeric_amount_gives_a_message_not_a_crash():
+    result = app.credit_calculate("lots", "1500", "20000", 8, 12, 5, "Rent", "Linear Regression")
+    assert "Please enter numbers" in result
+
+
+def test_prediction_error_message_is_returned_not_rounded():
+    result = app.credit_calculate("80000", "1500", "20000", 8, 12, 5, "Rent", "No Such Model")
+    assert result == "Error in prediction. Check model and inputs."

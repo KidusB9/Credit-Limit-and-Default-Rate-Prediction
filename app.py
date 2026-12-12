@@ -93,11 +93,20 @@ def predict_credit_limit(Ownership, Annual_Income, Monthly_Debt, Years_of_Credit
 
 # Gradio interface function
 def credit_calculate(Annual_Income, Monthly_Debt, Current_Credit_Balance, Number_of_Open_Accounts, Years_of_Credit_History, refined_jobYears, Home_ownership, model_choice):
+    try:
+        annual_income = float(str(Annual_Income).replace(",", "").strip())
+        monthly_debt = float(str(Monthly_Debt).replace(",", "").strip())
+        credit_balance = float(str(Current_Credit_Balance).replace(",", "").strip())
+    except ValueError:
+        return "Please enter numbers for annual income, monthly debt and credit balance."
+
     predicted = predict_credit_limit(
-        Home_ownership, float(Annual_Income), float(Monthly_Debt), 
-        float(Years_of_Credit_History), int(Number_of_Open_Accounts), 
-        int(Current_Credit_Balance), int(refined_jobYears), model_choice
+        Home_ownership, annual_income, monthly_debt,
+        float(Years_of_Credit_History), int(Number_of_Open_Accounts),
+        credit_balance, int(refined_jobYears), model_choice
     )
+    if isinstance(predicted, str):
+        return predicted
     return f"Estimated Credit Limit: {round(predicted, 2)} $"
 
 
