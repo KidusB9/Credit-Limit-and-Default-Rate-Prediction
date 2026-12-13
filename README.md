@@ -41,11 +41,9 @@ To generate a credit limit prediction, the user must provide the following infor
 | **3. Current Credit Balance**  | Outstanding balance on current credit accounts             |
 | **4. Number of Open Accounts** | Total number of active credit accounts                     |
 | **5. Years of Credit History** | Duration of the user’s credit accounts                     |
-| **6. Years in Current Job**   | Duration at the current place of employment                |
-| **7. Home Ownership Status**   | Indicates whether the user owns or rents their home       |
-| **8. Number of Bankruptcies**  | Count of previous bankruptcy filings                       |
-| **9. Tax Liens**              | Indicates any tax liens on the user's credit report       |
-| **10. Additional Factors**     | Any other relevant financial details                       |
+| **6. Years of Professional Experience** | Years in the current job                          |
+| **7. Home Ownership**          | Own Home, Home Mortgage or Rent                            |
+| **8. Prediction Model**        | Linear, Ridge or Lasso Regression, or Random Forest        |
 
 ### Explanation
 
@@ -57,21 +55,29 @@ For a deeper understanding of how the application works, including a demonstrati
 
 To visualize the relationships between different financial parameters used in the model, we have created correlation heatmaps:
 
-![Correlation Heatmap](https://github.com/KidusB9/Credit-Limit-and-Default-Rate-Prediction/blob/master/Correlation%20Heatmap.png)
+![Correlation Heatmap](Correlation%20Heatmap.png)
 
-![Enhanced Correlation Heatmap for Final Mapping](https://github.com/KidusB9/Credit-Limit-and-Default-Rate-Prediction/blob/master/Enhanced%20Correlation%20Heatmap%20for%20Final%20Mapping.png)
+![Enhanced Correlation Heatmap for Final Mapping](Enhanced%20Correlation%20Heatmap%20for%20Final%20Mapping.png)
 
 These visualizations aid in understanding how different factors correlate with credit limit decisions and default rates.
 
 
 ### Requirements
 
-To set up the project and ensure all necessary libraries are installed, run the following command in your terminal:
+Install the dependencies:
 
 ```bash
 pip install -r requirements.txt
+```
 
-Then  run it on http://127.0.0.1:7860/
+Then start the app and open http://127.0.0.1:7860/ in your browser:
 
 ```bash
 python app.py
+```
+
+Run the tests with:
+
+```bash
+pytest
+```
